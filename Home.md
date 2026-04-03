@@ -36,5 +36,3 @@
 
 </div>
 <img width="280" height="239" alt="Screenshot 2026-04-03 172511" src="https://github.com/user-attachments/assets/8daf7e0d-d1f8-4831-9136-033f9199bd83" />
-
-![alt](url)
