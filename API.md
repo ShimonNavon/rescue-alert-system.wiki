@@ -1,130 +1,108 @@
-Overview
+<h1>Rescue Alert API</h1>
 
-The Rescue Alert API is designed to manage users, locations, and group-based coordination for emergency response scenarios.
+<h2>Overview</h2>
+<p>
+  The Rescue Alert API is designed to manage users, locations, and group-based coordination
+  for emergency response scenarios.
+</p>
 
-It enables:
+<p>It enables:</p>
+<ul>
+  <li>Real-time user location tracking</li>
+  <li>Group organization of responders</li>
+  <li>Retrieval of users and groups for dispatching</li>
+</ul>
 
-* Real-time user location tracking
-* Group organization of responders
-* Retrieval of users and groups for dispatching
+<h2>Base URL</h2>
+<pre><code>http://&lt;your-server&gt;/api/</code></pre>
 
-Base URL
-http://<your-server>/api/
-Authentication
+<h2>Authentication</h2>
+<p>
+  <em>(Define this later if not implemented yet — JWT / Token / None for now)</em>
+</p>
 
-(Define this later if not implemented yet — JWT / Token / None for now)
+<h2>Endpoints</h2>
 
-Endpoints
-👤 User Endpoints
-1. Update User Location
-Method: POST
-Path: /user
-Description: Updates the current location of a user.
+<h3>👤 User Endpoints</h3>
 
-Request Body Example
+<h4>1. Update User Location</h4>
+<p><strong>Method:</strong> POST</p>
+<p><strong>Path:</strong> <code>/user</code></p>
+<p><strong>Description:</strong> Updates the current location of a user.</p>
 
-{
+<p><strong>Request Body Example</strong></p>
+<pre><code>{
   "user_id": 1,
   "latitude": 31.7683,
   "longitude": 35.2137
-}
+}</code></pre>
 
-Response
-
-{
+<p><strong>Response</strong></p>
+<pre><code>{
   "status": "success",
   "message": "Location updated"
-}
+}</code></pre>
 
-2. Get All Users Locations******
-Method: GET
-Path: /user/all
-Description: Retrieves the current location of all users.
+<h4>2. Get All Users Locations</h4>
+<p><strong>Method:</strong> GET</p>
+<p><strong>Path:</strong> <code>/user/all</code></p>
+<p><strong>Description:</strong> Retrieves the current location of all users.</p>
 
-Response
-
-[
+<p><strong>Response</strong></p>
+<pre><code>[
   {
     "user_id": 1,
     "latitude": 31.7683,
     "longitude": 35.2137
   }
-]
-👥 Group Endpoints
+]</code></pre>
 
-3. Get All Groups
-Method: GET
-Path: /group
-Description: Returns a list of all user groups.
+<h3>👥 Group Endpoints</h3>
 
-Response
+<h4>3. Get All Groups</h4>
+<p><strong>Method:</strong> GET</p>
+<p><strong>Path:</strong> <code>/group</code></p>
+<p><strong>Description:</strong> Returns a list of all user groups.</p>
 
-[
+<p><strong>Response</strong></p>
+<pre><code>[
   {
     "group_id": 1,
     "name": "Medical Team"
   }
-]
+]</code></pre>
 
-4. Get Users in a Specific Group
-Method: GET
-Path: /group
-Description: Retrieves users belonging to a specific group.
+<h4>4. Get Users in a Specific Group</h4>
+<p><strong>Method:</strong> GET</p>
+<p><strong>Path:</strong> <code>/group</code></p>
+<p><strong>Description:</strong> Retrieves users belonging to a specific group.</p>
 
-⚠️ Note: This endpoint likely needs a query parameter (not defined yet).
+<p><strong>⚠️ Note:</strong> This endpoint likely needs a query parameter (not defined yet).</p>
 
-Suggested Format
+<p><strong>Suggested Format</strong></p>
+<pre><code>GET /group?group_id=1</code></pre>
 
-GET /group?group_id=1
-
-Response
-
-[
+<p><strong>Response</strong></p>
+<pre><code>[
   {
     "user_id": 1,
     "name": "John Doe"
   }
-]
+]</code></pre>
 
-5. Add User to Group
-Method: POST
-Path: /group
-Description: Adds a user to a group.
+<h4>5. Add User to Group</h4>
+<p><strong>Method:</strong> POST</p>
+<p><strong>Path:</strong> <code>/group</code></p>
+<p><strong>Description:</strong> Adds a user to a group.</p>
 
-Request Body
-
-{
+<p><strong>Request Body</strong></p>
+<pre><code>{
   "user_id": 1,
   "group_id": 2
-}
+}</code></pre>
 
-Response
-
-{
+<p><strong>Response</strong></p>
+<pre><code>{
   "status": "success",
   "message": "User added to group"
-}
-
-
---------------------------------------------------------------
-
-⚠️ Design Notes (Important for Next Iteration)
-
-This is where we tighten things professionally:
-
-❗ /group is overloaded (GET all vs GET specific vs POST)
-
-Better structure:
-
-GET    /groups
-GET    /groups/{id}
-POST   /groups/{id}/users
-
-❗ /user should probably be:
-
-POST /users/location
-GET  /users
-Add:
-Authentication (critical for production)
-Rate limiting (security)
-Validation (lat/lng bounds, user existence)
+}</code></pre>
